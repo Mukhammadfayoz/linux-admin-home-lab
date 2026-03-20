@@ -1,0 +1,123 @@
+System Setup & Verification
+
+hostname
+lsb_release -a
+ip a
+sudo apt update
+sudo apt upgrade -y
+
+Navigation & Basic Usage
+
+cd ~
+cd ..
+cd -
+ls
+ls -l
+ls -ld /company/*
+pwd
+
+User & Group Management
+
+sudo groupadd eng
+sudo groupadd hr
+sudo groupadd sec
+
+getent group eng
+getent group hr
+getent group sec
+
+sudo useradd -m -G eng alice
+sudo useradd -m -G hr bob
+sudo useradd -m -G sec charlie
+
+sudo passwd alice
+sudo passwd bob
+sudo passwd charlie
+
+ls /home
+id alice
+id bob
+id charlie
+
+File System & Permissions
+
+sudo mkdir /company
+sudo mkdir /company/eng
+sudo mkdir /company/hr
+sudo mkdir /company/sec
+
+sudo chown root:eng /company/eng
+sudo chown root:hr /company/hr
+sudo chown root:sec /company/sec
+
+sudo chmod 770 /company/eng
+sudo chmod 770 /company/hr
+sudo chmod 770 /company/sec
+
+su - alice
+su - bob
+
+touch testfile_eng
+touch testfile_hr
+
+exit
+
+SSH Installation & Management
+
+sudo apt install openssh-server -y
+sudo systemctl enable ssh
+sudo systemctl start ssh
+sudo systemctl status ssh
+
+ssh finityadmin@localhost
+exit
+
+SSH Configuration & Hardening
+
+sudo nano /etc/ssh/sshd_config
+
+sudo systemctl restart ssh
+sudo systemctl daemon-reload
+sudo systemctl restart ssh.socket
+
+ssh -p 2222 finityadmin@localhost
+
+sudo ss -tulnp | grep ssh
+sudo sshd -t
+sudo journalctl -xeu ssh
+
+Firewall (UFW)
+
+sudo apt install ufw -y
+sudo ufw status verbose
+
+sudo ufw allow 2222/tcp
+sudo ufw enable
+sudo ufw status verbose
+
+ssh -p 2222 finityadmin@localhost
+
+sudo ufw deny 22/tcp
+sudo ufw status numbered
+
+Backup Script & Automation
+
+nano backup.sh
+chmod +x backup.sh
+
+./backup.sh
+sudo ./backup.sh
+
+ls backups
+ls -l backups
+
+Cron Scheduling
+
+crontab -e
+crontab -l
+
+Helpful Debug / System Commands
+
+systemctl status ssh
+ss -tulnp | grep ssh
+history
