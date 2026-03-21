@@ -1,5 +1,27 @@
 # Linux System Administration Home Lab
 
+## Overview
+This project demonstrates hands-on Linux system administration in a virtualized environment. It covers user and group management, file permission enforcement, SSH hardening, firewall configuration, and automated backup scripting.
+
+Technologies used:
+- Ubuntu 24.04 LTS
+- VirtualBox
+- Bash scripting
+- OpenSSH
+- UFW (firewall)
+- Cron (task scheduling)
+
+## Key Skills Demonstrated
+- Linux system administration
+- User and group management
+- File permission and access control
+- SSH configuration and hardening
+- Firewall configuration using UFW
+- Bash scripting and automation
+- Task scheduling with cron
+
+---
+
 ## Phase 0 – Environment Setup
 
 ### Objective
@@ -111,6 +133,9 @@ Modified SSH configuration to improve security:
     sudo ss -tulnp | grep ssh
     ssh -p 2222 finityadmin@localhost
 
+### SSH Verification/Connection
+![SSH Config](screenshots/15-ssh-port-verification&connection.png)
+
 ### Result
 - SSH access successfully established
 - Remote login restricted to authorized user
@@ -139,6 +164,9 @@ Configured UFW (Uncomplicated Firewall) to control inbound access to the system.
     sudo ufw status verbose
     ssh -p 2222 finityadmin@localhost
 
+### UFW Setup
+![UFW Setup](screenshots/17-ufw-setup.png)
+
 ### Result
 - Firewall enabled successfully
 - Custom SSH port remained accessible
@@ -157,6 +185,9 @@ A Bash script (`backup.sh`) was created to archive the `/company` directory and 
 - Source directory: `/company`
 - Filename format: `company-backup-YYYY-MM-DD.tar.gz`
 - Compression method: `tar` with gzip (`-czvf`)
+
+### Backup Script
+![Backup Script](screenshots/20-backup-script.png)
 
 ### Script Code
 #!/bin/bash
